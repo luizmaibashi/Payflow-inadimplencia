@@ -6,6 +6,8 @@
 
 > A V2 e a V3 são estudos de portfólio, não sistemas autorizados para decisão de crédito real. Features proxy sem prova point-in-time mantêm o monitor em `PESQUISA` por construção.
 
+> **Código não-trivial ou que toca dado real de crédito/PII** → aplicar `spec-governance` da base (`Base_de_Conhecimento/.claude/skills/spec-governance/SKILL.md`).
+
 ---
 
 ## Mapa do projeto
