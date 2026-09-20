@@ -132,7 +132,7 @@ O passo mais importante não foi medir, foi investigar a causa em vez de parar e
 
 Uma leitura mais precisa que o intervalo de confiança trouxe: **o IC não contém 0,50.** A afirmação correta é "discrimina fracamente, mas de forma detectável", não "indistinguível de uma moeda": a segunda seria mais forte do que o dado sustenta. Duas explicações alternativas para o 0,56 foram testadas e descartadas: não é artefato de calibração (o score bruto, sem empates, dá 0,5643, intervalo quase sobreposto) e não é fronteira mal desenhada (sub-fatias por proximidade ao centro da banda ficam **abaixo** do AUC da zona inteira, com correção de Bonferroni). A conclusão resistiu a três ângulos de ataque.
 
-Uma quarta hipótese, testada em 2026-09-01: talvez a média global escondesse separação nos casos onde o assistente tinha evidência mais unânime. Segmentando os 564 casos por unanimidade da evidência citada, nenhum grupo separou risco de forma detectável, mas os pontos cresceram na direção prevista (−3,7 → +2,0 → +5,5pp), com intervalos de ~30pp de largura. Leitura honesta: "não achamos sinal grande", não "não existe sinal nenhum". O estudo ficou ~4× subdimensionado pra detectar algo pequeno ([`reports/separacao_por_confianca.md`](reports/separacao_por_confianca.md)).
+Uma quarta hipótese, testada em 2026-09-01: talvez a média global escondesse separação nos casos onde o assistente tinha evidência mais unânime. Segmentando os 564 casos por unanimidade da evidência citada, nenhum grupo separou risco de forma detectável, mas os pontos cresceram na direção prevista (−3,7 → +2,0 → +5,5pp), com intervalos de ~35pp de largura (31,5 a 37,0pp). Leitura honesta: "não achamos sinal grande", não "não existe sinal nenhum". O estudo ficou ~4× subdimensionado pra detectar algo pequeno ([`reports/separacao_por_confianca.md`](reports/separacao_por_confianca.md)).
 
 **Isso não é "assistentes de IA não decidem crédito bem".** É uma afirmação mais específica: os limites do próprio dataset, na fatia mais difícil, são estreitos demais pra qualquer classificador testado aqui, humano ou IA. Detalhamento completo no débito #34 do [`AGENTS.md`](AGENTS.md).
 
@@ -190,7 +190,7 @@ Os débitos técnicos completos, numerados e vivos, estão em [`AGENTS.md`](AGEN
 | 2. Entendimento dos Dados | EDA completa do Home Credit (`reports/eda_application.md`, `reports/eda_tabelas_relacionais.md`) + **teto de previsibilidade da zona cinzenta medido antes de decidir investir na Camada 2** (lição extraída para `metodologia/AI_ENGINEERING/11_teto_de_previsibilidade.md`) |
 | 3. Preparação dos Dados | Agregação de 5 tabelas relacionais (bureau, previous_application, installments, POS_CASH, credit_card), split treino/calibração/teste antes de qualquer processamento |
 | 4. Modelagem | `HistGradientBoostingClassifier` + calibração isotônica (Camada 1) + assistente com ferramentas de caso/cenário (Camada 2) |
-| 5. Avaliação | AUC/Brier com IC bootstrap (Camada 1); juiz LLM calibrado contra 87 labels humanos + backtest com poder estatístico real (Camada 2); ver débito #34 |
+| 5. Avaliação | AUC/Brier com IC bootstrap (Camada 1); juiz LLM calibrado contra 69 julgamentos humanos válidos (de 98 labels disponíveis; `reports/calibracao_juiz.md`) + backtest com poder estatístico real (Camada 2); ver débito #34 |
 | 6. Deploy | Demo estática (`app/main_v2.py`): decisão consciente de não reativar API paga para uma tela de exibição |
 
 ## Estrutura do projeto
