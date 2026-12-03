@@ -44,7 +44,7 @@ A empresa **PayFlow** precisava reduzir a inadimplência de sua carteira de cré
 
 Inicialmente, o modelo foi treinado com a base bruta (desbalanceada).
 
-- **Resultado:** 90% de Acurácia, porém **recall de apenas 1%**.
+- **Resultado:** 87% de Acurácia, porém **recall de apenas 1%**.
 - **O "Porquê" deu errado:** O modelo sofreu um **"vício da maioria"**. Como havia poucos inadimplentes, ele aprendeu a dizer que todos pagariam, errando 99% dos calotes, mas mantendo uma nota alta. Para o negócio, **este modelo era inútil**.
 
 <p align="center">
@@ -149,7 +149,7 @@ A V1 não é suportada no `HEAD` atual. Este documento é a fonte histórica leg
 
 ## Conclusão e Reflexões (V1)
 
-**Modelo como Estratégia de Negócio:** a conclusão desta fase marcou a transição de "estudante de código" pra "analista de soluções". O maior aprendizado não foi o uso do Scikit-Learn, mas o entendimento de que **um modelo com 90% de acurácia pode ser inútil** se não resolver a dor do caixa.
+**Modelo como Estratégia de Negócio:** a conclusão desta fase marcou a transição de "estudante de código" pra "analista de soluções". O maior aprendizado não foi o uso do Scikit-Learn, mas o entendimento de que **um modelo com 87% de acurácia pode ser inútil** se não resolver a dor do caixa.
 
 ### Lições principais
 
